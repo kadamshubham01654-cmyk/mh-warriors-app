@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#070914">
     <title>MH WARRIORS</title>
-    <link rel="manifest" href="manifest.json?v=8">
+    <link rel="manifest" href="manifest.json?v=9">
     
     <!-- 🎨 CSS STYLING -->
     <style>
@@ -67,7 +67,7 @@
         .notif-bell { font-size: 20px; cursor: pointer; position: relative; }
         .notif-badge { display: none; position: absolute; top: -2px; right: -2px; background: #ff0055; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #070914; }
 
-        /* 🔥 UPDATED: Announcement is White */
+        /* Announcement is White */
         .announcement { background: #121929; padding: 10px 15px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 12px; color: #ffffff; font-weight: bold; }
         
         .banner-container { padding: 12px 15px; }
@@ -147,7 +147,7 @@
         .lb-vid-win { width: 25%; font-size: 14px; color: #fff; text-align: right; display: flex; justify-content: flex-end; align-items: center; gap: 6px; }
         .lb-vid-coin { width: 14px; height: 14px; background: #ffaa00; border-radius: 50%; display: inline-block; border: 2px solid #ffd700; }
 
-        /* 💸 NEW ADD COIN & WITHDRAW UI CLASSES 💸 */
+        /* 💸 ADD COIN & WITHDRAW UI CLASSES 💸 */
         .amt-list-page { display: none; background: #050b14; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 250; overflow-y: auto; padding-bottom: 60px; }
         .amt-card { background: #0c1427; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
         .amt-card:active { transform: scale(0.98); background: #16223f; border-color: #2D63F9; }
@@ -339,6 +339,7 @@
                 <div class="phone-group"><span class="country-code">+91</span><input type="tel" id="reg-phone" class="phone-input" placeholder="Mobile Number"></div>
                 <input type="email" id="reg-email" class="auth-input" placeholder="Email Address">
                 <input type="password" id="reg-password" class="auth-input" placeholder="Password *">
+                <input type="text" id="reg-refcode" class="auth-input" placeholder="Referral Code (Optional)" style="text-transform:uppercase;">
                 <button type="button" class="auth-btn" id="btn-reg-main" onclick="registerUser()">REGISTER NOW</button>
                 <div class="switch-auth">Existing user? <span onclick="toggleAuthMode('login')">Login</span></div>
             </div>
@@ -370,7 +371,7 @@
 
         <!-- 🏠 HOME TAB -->
         <div id="home" class="app-section container active" style="padding: 0;">
-            <!-- 🔥 UPDATED: Announcement ONLY on Home Page and color is White -->
+            <!-- Announcement ONLY on Home Page and color is White -->
             <div class="announcement" id="user-announcement-text">Welcome to MH Warriors! Select a category to play.</div>
 
             <div class="banner-container"><div class="banner-card"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800" class="banner-img" id="user-banner-img" onerror="this.src='https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800'"></div></div>
@@ -511,7 +512,7 @@
         <!-- STATIC PAGES (FAQ, About, Privacy, Terms, Support, Profile) -->
         <div id="faq-subpage" class="sub-page" style="background:#f0f2f5;">
             <div class="detail-header" style="background:#fff; color:#1e293b; border-bottom:1px solid #e2e8f0;"><span class="back-arrow" style="color:#1e293b;" onclick="closeSubPages()">←</span><span class="detail-title">FAQ</span></div>
-            <div class="static-page-content"><h3>💡 1. How do I add money?</h3><p>Open Wallet → Tap Add Coins → Enter amount → Select payment app. Your wallet is updated instantly after successful payment.</p></div>
+            <div class="static-page-content"><h3>💡 1. How do I add money?</h3><p>Open Wallet → Tap Add Coins → Select amount → Pay via UPI/QR and enter UTR. Your wallet is updated after verification.</p></div>
         </div>
         <div id="about-subpage" class="sub-page" style="background:#f0f2f5;">
             <div class="detail-header" style="background:#fff; color:#1e293b; border-bottom:1px solid #e2e8f0;"><span class="back-arrow" style="color:#1e293b;" onclick="closeSubPages()">←</span><span class="detail-title">ABOUT US</span></div>
@@ -584,20 +585,16 @@
             </div>
         </div>
 
-        <!-- 💸 ADD COIN AMOUNT LIST PAGE -->
+        <!-- 💸 ADD COIN AMOUNT LIST PAGE (Fixed Back Button -> Returns to Wallet) -->
         <div id="add-coin-amounts-page" class="amt-list-page">
-            <div class="detail-header" style="background:#09101f; border-bottom:1px solid rgba(255,255,255,0.05);"><span class="back-arrow" onclick="closeSubPages()">←</span><span class="detail-title">Add Coins</span></div>
-            <div style="padding: 15px;" id="add-coin-list">
-                <!-- Javascript will load amounts here -->
-            </div>
+            <div class="detail-header" style="background:#09101f; border-bottom:1px solid rgba(255,255,255,0.05);"><span class="back-arrow" onclick="document.getElementById('add-coin-amounts-page').style.display='none'">←</span><span class="detail-title">Add Coins</span></div>
+            <div style="padding: 15px;" id="add-coin-list"></div>
         </div>
 
-        <!-- 💸 WITHDRAW AMOUNT LIST PAGE -->
+        <!-- 💸 WITHDRAW AMOUNT LIST PAGE (Fixed Back Button -> Returns to Wallet) -->
         <div id="withdraw-amounts-page" class="amt-list-page">
-            <div class="detail-header" style="background:#09101f; border-bottom:1px solid rgba(255,255,255,0.05);"><span class="back-arrow" onclick="closeSubPages()">←</span><span class="detail-title">Redeem Won Coins</span></div>
-            <div style="padding: 15px;" id="withdraw-coin-list">
-                <!-- Javascript will load amounts here -->
-            </div>
+            <div class="detail-header" style="background:#09101f; border-bottom:1px solid rgba(255,255,255,0.05);"><span class="back-arrow" onclick="document.getElementById('withdraw-amounts-page').style.display='none'">←</span><span class="detail-title">Redeem Won Coins</span></div>
+            <div style="padding: 15px;" id="withdraw-coin-list"></div>
         </div>
 
         <!-- 💸 WITHDRAW WHITE FORM -->
@@ -616,8 +613,8 @@
                     </select>
                 </div>
                 <div class="wd-input-group">
-                    <label class="wd-label" id="wd-method-label" style="text-transform: uppercase;">PHONE PE UPI ID</label>
-                    <input type="text" id="wd-upi-input" class="wd-input" placeholder="Enter PHONE PE UPI ID">
+                    <label class="wd-label" id="wd-method-label" style="text-transform: uppercase;">PHONE PE UPI ID / NUMBER</label>
+                    <input type="text" id="wd-upi-input" class="wd-input" placeholder="Enter PHONE PE Details">
                 </div>
                 <div class="wd-input-group">
                     <label class="wd-label">Amount</label>
@@ -635,9 +632,9 @@
             </div>
         </div>
 
-        <!-- TRANSACTION HISTORY SUBPAGE -->
-        <div id="tx-history-subpage" class="sub-page">
-            <div class="detail-header"><span class="back-arrow" onclick="closeSubPages()">←</span><span class="detail-title">WALLET HISTORY</span></div>
+        <!-- TRANSACTION HISTORY SUBPAGE (Fixed Back Button -> Returns to Wallet) -->
+        <div id="tx-history-subpage" class="sub-page" style="z-index: 255;">
+            <div class="detail-header"><span class="back-arrow" onclick="document.getElementById('tx-history-subpage').style.display='none'">←</span><span class="detail-title">WALLET HISTORY</span></div>
             <div style="padding: 20px;" id="user-tx-list"></div>
         </div>
 
@@ -811,20 +808,52 @@
         var joinedMatches = []; var activeMatchId = null; 
         var currentMMTab = 'ongoing'; var currentActiveCategory = ""; var currentCategoryTab = 'upcoming';
         var knownNotifCount = 0; var selectedSeats = []; var currentMatchFee = 0;
+        var currentPayAmount = 0;
         
         // Leaderboard Variables
         var currentLbTab = 'fulltime';
         window.lastUsersList = [];
 
+        // 🎟️ HELPER: Standard Referral Code Generator
+        function generateRefCode(username) {
+            if (!username) return "";
+            var rawName = username.toUpperCase().trim();
+            if (rawName.startsWith("MH_") || rawName.startsWith("MH-")) { return "MH-" + rawName.substring(3); }
+            else if (rawName.startsWith("MH")) { return "MH-" + rawName.substring(2); }
+            else { return "MH-" + rawName; }
+        }
+
         // 📅 SMART LEADERBOARD DATE HELPERS
+        function getWeekStartDate() {
+            var now = new Date();
+            var day = now.getDay();
+            var diff = now.getDate() - day + (day === 0 ? -6 : 1);
+            return new Date(now.getFullYear(), now.getMonth(), diff, 0, 0, 0, 0);
+        }
+        function getMonthStartDate() {
+            var now = new Date();
+            return new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0, 0);
+        }
         function getResetWeekStr() {
-            let d = new Date(); let day = d.getDay();
-            let diff = d.getDate() - day + (day === 0 ? -6 : 1);
-            let monday = new Date(d.setDate(diff));
+            var monday = getWeekStartDate();
             return monday.getFullYear() + "-W" + (monday.getMonth()+1) + "-" + monday.getDate();
         }
         function getResetMonthStr() {
-            let d = new Date(); return d.getFullYear() + "-M" + (d.getMonth() + 1);
+            var d = new Date(); return d.getFullYear() + "-M" + (d.getMonth() + 1);
+        }
+        function parseMatchDate(dateStr) {
+            if (!dateStr) return null;
+            var s = String(dateStr).trim();
+            var m1 = s.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})$/);
+            if (m1) return new Date(parseInt(m1[1]), parseInt(m1[2]) - 1, parseInt(m1[3]));
+            var m2 = s.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/);
+            if (m2) return new Date(parseInt(m2[3]), parseInt(m2[2]) - 1, parseInt(m2[1]));
+            var d = new Date(s);
+            return isNaN(d.getTime()) ? null : d;
+        }
+        function getResultArray(resultData) {
+            if (!resultData) return [];
+            return Array.isArray(resultData) ? resultData : Object.values(resultData);
         }
 
         document.addEventListener("DOMContentLoaded", function() {
@@ -860,9 +889,9 @@
                     currentUserData = snapshot.val();
                     currentUserData.key = snapshot.key;
                     
-                    // 📅 SMART AUTO-RESET LOGIC: Resets user's own weekly/monthly score in DB if date changed
-                    let cw = getResetWeekStr(); let cm = getResetMonthStr();
-                    let updates = {}; let needsUpdate = false;
+                    // SMART AUTO-RESET LOGIC (Monday & 1st of Month)
+                    var cw = getResetWeekStr(); var cm = getResetMonthStr();
+                    var updates = {}; var needsUpdate = false;
                     if(currentUserData.lb_week !== cw) { updates['lb_week'] = cw; updates['weekly_winning'] = 0; needsUpdate = true; }
                     if(currentUserData.lb_month !== cm) { updates['lb_month'] = cm; updates['monthly_winning'] = 0; needsUpdate = true; }
                     if(needsUpdate) { db.ref('users/' + currentUserKey).update(updates); }
@@ -875,6 +904,8 @@
                 fbMatches = [];
                 snapshot.forEach(function(child) { var m = child.val(); m.key = child.key; fbMatches.push(m); });
                 syncJoinedMatches(); renderCategoryMatches(); updateJoinedMatchesUI(); renderMyStatistics();
+                // Re-sync leaderboard whenever match results update
+                if(window.lastUsersList && window.lastUsersList.length > 0) { loadLeaderboard(window.lastUsersList); }
             });
 
             db.ref('categories').on('value', function(snapshot) {
@@ -902,21 +933,82 @@
 
         function toggleAuthMode(mode) { document.getElementById('register-form').style.display = mode === 'login' ? 'none' : 'block'; document.getElementById('login-form').style.display = mode === 'login' ? 'block' : 'none'; }
         
+        // ✅ FIXED: Register User with Complete Referral Code Logic
         function registerUser() { 
-            var fname = document.getElementById('reg-firstname').value.trim(); var lname = document.getElementById('reg-lastname').value.trim(); var uname = document.getElementById('reg-username').value.trim(); var phone = document.getElementById('reg-phone').value.trim(); var email = document.getElementById('reg-email').value.trim(); var pass = document.getElementById('reg-password').value; 
+            var fname = document.getElementById('reg-firstname').value.trim();
+            var lname = document.getElementById('reg-lastname').value.trim();
+            var uname = document.getElementById('reg-username').value.trim();
+            var phone = document.getElementById('reg-phone').value.trim();
+            var email = document.getElementById('reg-email').value.trim();
+            var pass = document.getElementById('reg-password').value;
+            var refCodeInput = document.getElementById('reg-refcode').value.trim().toUpperCase();
+
             if(!fname || !uname || !pass) { showCustomAlert("First Name, Username & Password required!", "error"); return; } 
             
             var btn = document.getElementById('btn-reg-main'); btn.innerHTML = `<div class="spinner"></div>`; btn.disabled = true;
-            var resetTimer = setTimeout(function() { btn.innerText = "REGISTER NOW"; btn.disabled = false; showCustomAlert("Network Slow! Refreshing app...", "error"); window.location.href = window.location.pathname + "?v=" + new Date().getTime(); }, 12000);
+            var resetTimer = setTimeout(function() { btn.innerText = "REGISTER NOW"; btn.disabled = false; showCustomAlert("Network Slow! Please try again.", "error"); }, 12000);
+            
             try {
-                db.ref('users').orderByChild('username').equalTo(uname).once('value', function(snapshot) {
+                db.ref('users').once('value', function(snapshot) {
                     clearTimeout(resetTimer);
-                    if(snapshot.exists()) { showCustomAlert("Username already taken! Choose another.", "error"); btn.innerText = "REGISTER NOW"; btn.disabled = false; } 
-                    else {
-                        var newUserRef = db.ref('users').push();
-                        var userData = { firstName: fname, lastName: lname, username: uname, phone: phone, email: email, password: pass, deposit: 0, winning: 0, totalInvited: 0, lb_week: getResetWeekStr(), lb_month: getResetMonthStr(), weekly_winning: 0, monthly_winning: 0, key: newUserRef.key };
-                        newUserRef.set(userData, function(error) { if (error) { showCustomAlert("Registration Error: " + error.message, "error"); btn.innerText = "REGISTER NOW"; btn.disabled = false; } else { setAppStorage('mh_live_user_key', newUserRef.key); currentUserKey = newUserRef.key; startFirebaseListeners(); enterApp(); btn.innerText = "REGISTER NOW"; btn.disabled = false; } });
+                    var usernameTaken = false;
+                    var referrerKey = null;
+                    var referrerData = null;
+
+                    snapshot.forEach(function(child) {
+                        var u = child.val() || {};
+                        if(u.username && u.username.toLowerCase() === uname.toLowerCase()) {
+                            usernameTaken = true;
+                        }
+                        if(refCodeInput && u.username) {
+                            var uRef = generateRefCode(u.username);
+                            if(uRef === refCodeInput || u.username.toUpperCase() === refCodeInput) {
+                                referrerKey = child.key;
+                                referrerData = u;
+                            }
+                        }
+                    });
+
+                    if(usernameTaken) {
+                        showCustomAlert("Username already taken! Choose another.", "error");
+                        btn.innerText = "REGISTER NOW"; btn.disabled = false;
+                        return;
                     }
+
+                    if(refCodeInput && !referrerKey) {
+                        showCustomAlert("Invalid Referral Code! Leave blank or enter correct code.", "error");
+                        btn.innerText = "REGISTER NOW"; btn.disabled = false;
+                        return;
+                    }
+
+                    var newUserRef = db.ref('users').push();
+                    var startDeposit = referrerKey ? 10 : 0;
+                    var userData = {
+                        firstName: fname, lastName: lname, username: uname, phone: phone, email: email, password: pass,
+                        deposit: startDeposit, winning: 0, totalInvited: 0, referredBy: referrerData ? referrerData.username : "",
+                        lb_week: getResetWeekStr(), lb_month: getResetMonthStr(), weekly_winning: 0, monthly_winning: 0, key: newUserRef.key
+                    };
+
+                    newUserRef.set(userData, function(error) {
+                        if (error) {
+                            showCustomAlert("Registration Error: " + error.message, "error");
+                            btn.innerText = "REGISTER NOW"; btn.disabled = false;
+                        } else {
+                            if(referrerKey && referrerData) {
+                                var newRefDep = (referrerData.deposit || 0) + 15;
+                                var newRefInv = (referrerData.totalInvited || 0) + 1;
+                                db.ref('users/' + referrerKey).update({ deposit: newRefDep, totalInvited: newRefInv });
+                                db.ref('users/' + referrerKey + '/transactions').push({ title: "Referral Bonus (" + uname + ")", amount: 15, sign: "+", status: "Success", date: new Date().toLocaleString() });
+                                db.ref('users/' + newUserRef.key + '/transactions').push({ title: "Welcome Referral Bonus", amount: 10, sign: "+", status: "Success", date: new Date().toLocaleString() });
+                                showCustomAlert("Registered! You got 🪙 10 Welcome Bonus! 🎉");
+                            }
+                            setAppStorage('mh_live_user_key', newUserRef.key);
+                            currentUserKey = newUserRef.key;
+                            startFirebaseListeners();
+                            enterApp();
+                            btn.innerText = "REGISTER NOW"; btn.disabled = false;
+                        }
+                    });
                 }, function(error) { clearTimeout(resetTimer); showCustomAlert("Database Error: " + error.message, "error"); btn.innerText = "REGISTER NOW"; btn.disabled = false; });
             } catch (e) { clearTimeout(resetTimer); showCustomAlert("App Error: " + e.message, "error"); btn.innerText = "REGISTER NOW"; btn.disabled = false; }
         }
@@ -952,10 +1044,21 @@
         }
 
         function enterApp() { document.getElementById('auth-screen').style.display = 'none'; document.getElementById('main-app').style.display = 'block'; loadDynamicFolders(); loadBrandingUI(); renderAddCoinList(); renderWithdrawCoinList(); }
+
+        // ✅ FIXED: Complete Memory Cleanup on Logout
         function logoutApp() {
             try { db.ref().off(); } catch(e) {}
-            removeAppStorage('mh_live_user_key'); currentUserKey = null; currentUserData = null; fbMatches = []; fbCategories = []; fbSettings = {}; fbNotifications = [];
-            document.getElementById('main-app').style.display = 'none'; document.getElementById('auth-screen').style.display = 'flex'; toggleAuthMode('login');
+            removeAppStorage('mh_live_user_key');
+            currentUserKey = null; currentUserData = null;
+            fbMatches = []; fbCategories = []; fbSettings = {}; fbNotifications = [];
+            joinedMatches = []; activeMatchId = null; selectedSeats = []; knownNotifCount = 0; window.lastUsersList = [];
+            closeSubPages(); closeMatchDetail();
+            document.querySelectorAll('.modal-bg').forEach(function(m) { m.style.display = 'none'; });
+            document.getElementById('payment-gateway-screen').style.display = 'none';
+            document.getElementById('main-app').style.display = 'none';
+            document.getElementById('auth-screen').style.display = 'flex';
+            switchTab('home');
+            toggleAuthMode('login');
         }
 
         function updateWalletUI() { if(!currentUserData) return; var total = (currentUserData.deposit || 0) + (currentUserData.winning || 0); document.getElementById('wallet-balance').innerText = total; document.getElementById('wallet-coin-display').innerText = total; document.getElementById('wallet-dep-display').innerText = (currentUserData.deposit || 0); document.getElementById('wallet-win-display').innerText = (currentUserData.winning || 0); }
@@ -1053,7 +1156,7 @@
                 db.ref('users/' + currentUserKey + '/transactions').push({ title: "Withdrawal Requested", amount: currentWdAmount, sign: "-", status: "Pending", date: new Date().toLocaleString() }); 
                 showCustomAlert("Withdrawal Requested! ✅"); 
                 document.getElementById('withdraw-form-page').style.display='none';
-                closeSubPages();
+                document.getElementById('withdraw-amounts-page').style.display='none';
                 btn.innerText = "Withdraw"; btn.disabled = false;
             }).catch(function() {
                 showCustomAlert("Error processing request.", "error");
@@ -1061,12 +1164,11 @@
             });
         }
 
-
         var pgTimerInterval; 
         function closePaymentGateway() { document.getElementById('payment-gateway-screen').style.display = 'none'; document.getElementById('main-app').style.display = 'block'; clearInterval(pgTimerInterval); }
         function startPGTimer(duration) { var timerDisplay = document.getElementById('pg-timer-display'); var timer = duration, minutes, seconds; clearInterval(pgTimerInterval); pgTimerInterval = setInterval(function () { minutes = parseInt(timer / 60, 10); seconds = parseInt(timer % 60, 10); minutes = minutes < 10 ? "0" + minutes : minutes; seconds = seconds < 10 ? "0" + seconds : seconds; timerDisplay.textContent = minutes + ":" + seconds; if (--timer < 0) { clearInterval(pgTimerInterval); timerDisplay.textContent = "EXPIRED"; closePaymentGateway(); } }, 1000); }
         function payViaGatewayApp(appType) { var upi = fbSettings.upiId; if(!upi) { showCustomAlert("Admin hasn't set UPI!", "error"); return; } var upiLink = `upi://pay?pa=${upi}&pn=${encodeURIComponent(fbSettings.appName||'App')}&am=${currentPayAmount}&cu=INR`; window.location.href = upiLink; }
-        function submitGatewayUTR() { var utr = document.getElementById('pg-utr-input').value.trim(); if(utr.length < 10) { showCustomAlert("Enter valid UTR Number!", "error"); return; } db.ref('finance/deposits').push({ userId: currentUserData.username, userName: currentUserData.firstName, amount: currentPayAmount, utr: utr, status: 'Pending', time: new Date().toLocaleString() }); db.ref('users/' + currentUserKey + '/transactions').push({ title: "Deposit Processing (UTR: "+utr+")", amount: currentPayAmount, sign: "+", status: "Pending", date: new Date().toLocaleString() }); showCustomAlert("Payment Verification Sent to Admin! ✅"); closePaymentGateway(); }
+        function submitGatewayUTR() { var utr = document.getElementById('pg-utr-input').value.trim(); if(utr.length < 10) { showCustomAlert("Enter valid UTR Number!", "error"); return; } db.ref('finance/deposits').push({ userId: currentUserData.username, userName: currentUserData.firstName, amount: currentPayAmount, utr: utr, status: 'Pending', time: new Date().toLocaleString() }); db.ref('users/' + currentUserKey + '/transactions').push({ title: "Deposit Processing (UTR: "+utr+")", amount: currentPayAmount, sign: "+", status: "Pending", date: new Date().toLocaleString() }); showCustomAlert("Payment Verification Sent to Admin! ✅"); document.getElementById('pg-utr-input').value = ""; closePaymentGateway(); }
 
         function loadDynamicFolders() { var grid = document.getElementById('dynamic-folders-grid'); if(fbCategories.length === 0) { grid.innerHTML = `<div style="grid-column: span 2;" class="empty-state"><div class="empty-icon">📭</div><div class="empty-text">No Games Available.</div></div>`; return; } grid.innerHTML = ""; fbCategories.forEach(function(cat) { grid.innerHTML += `<div class="category-card" onclick="openCategoryFolder('${cat.title}')"><img src="${cat.image}" class="category-img"><div class="category-overlay">${cat.title}</div></div>`; }); }
         function openCategoryFolder(categoryName) { trackPageOpen(); currentActiveCategory = categoryName; document.getElementById('category-title-text').innerText = categoryName; document.getElementById('category-page').style.display = 'block'; switchCategoryTab('upcoming'); }
@@ -1078,8 +1180,28 @@
             if(filteredMatches.length === 0) { matchGrid.innerHTML = `<div style="grid-column: span 2;" class="empty-state"><div class="empty-icon">📭</div><div class="empty-text">No matches found.</div></div>`; return; } 
             var html = ""; 
             filteredMatches.forEach(function(match) { 
-                var filledSlots = match.joinedPlayers ? Object.keys(match.joinedPlayers).length : 0; var isJoined = joinedMatches.some(function(jm) { return jm.matchId === match.key; }); var statusBadge = ""; var extraInfo = ""; var matchTimeStr = match.date ? `${match.date} ${match.time}` : "TBA";
-                if(currentCategoryTab === 'upcoming') { statusBadge = `<span class="live-timer-badge" data-date="${match.date}" data-time="${match.time}">⏳ ${matchTimeStr}</span>`; } else if(currentCategoryTab === 'ongoing') { statusBadge = `<span style="color:#39ff14; font-size:10px;">🔴 LIVE</span>`; if (isJoined) { extraInfo = `<div style="margin-top:10px; background:rgba(0,243,255,0.05); border:1px dashed #00f3ff; padding:8px; border-radius:6px;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;"><div style="font-size:11px; color:#8a9bb4;">ID: <b style="color:#00f3ff; font-size:13px;">${match.roomId}</b></div><button type="button" style="background:#2D63F9; color:#fff; border:none; padding:4px 8px; border-radius:4px; font-size:9px; font-weight:bold; cursor:pointer;" onclick="event.stopPropagation(); window.copyToClipboard('${match.roomId}', 'Room ID');">COPY</button></div><div style="display:flex; justify-content:space-between; align-items:center;"><div style="font-size:11px; color:#8a9bb4;">PASS: <b style="color:#00f3ff; font-size:13px;">${match.roomPass}</b></div><button type="button" style="background:#39ff14; color:#000; border:none; padding:4px 8px; border-radius:4px; font-size:9px; font-weight:bold; cursor:pointer;" onclick="event.stopPropagation(); window.copyToClipboard('${match.roomPass}', 'Password');">COPY</button></div></div>`; } else { extraInfo = `<div style="margin-top:10px; text-align:center; color:#ff0055; font-size:10px; font-weight:bold; background:rgba(255,0,85,0.1); padding:6px; border-radius:4px;">🔒 ID/PASS HIDDEN</div>`; } } else if (currentCategoryTab === 'resulted') { statusBadge = `<span style="color:#2D63F9; font-size:10px;">🏆 RESULTED</span>`; var myWonAmt = 0; if (isJoined && match.resultData) { var myRes = match.resultData.find(function(r) { return r.appUser === currentUserData.username; }); if(myRes) myWonAmt = myRes.winning; } var resultTextHtml = myWonAmt > 0 ? `<span style="color:#39ff14; font-weight:bold;">You Won 🪙 ${myWonAmt}! 🎉</span>` : `<span style="color:#8a9bb4; font-weight:bold;">Match Completed</span>`; extraInfo = `<div style="margin-top:10px; background:rgba(57,255,20,0.05); border:1px solid rgba(255,255,255,0.1); padding:8px; border-radius:6px; font-size:11px; text-align:center;">${resultTextHtml}</div>`; } 
+                var filledSlots = match.joinedPlayers ? Object.keys(match.joinedPlayers).length : 0;
+                // Strict Join Verification directly against match database
+                var isStrictlyJoined = false;
+                if(match.joinedPlayers && currentUserData) {
+                    isStrictlyJoined = Object.values(match.joinedPlayers).some(function(p) { return p.appUser === currentUserData.username; });
+                }
+                var statusBadge = ""; var extraInfo = ""; var matchTimeStr = match.date ? `${match.date} ${match.time}` : "TBA";
+                if(currentCategoryTab === 'upcoming') { statusBadge = `<span class="live-timer-badge" data-date="${match.date}" data-time="${match.time}">⏳ ${matchTimeStr}</span>`; } 
+                else if(currentCategoryTab === 'ongoing') { 
+                    statusBadge = `<span style="color:#39ff14; font-size:10px;">🔴 LIVE</span>`; 
+                    if (isStrictlyJoined) { extraInfo = `<div style="margin-top:10px; background:rgba(0,243,255,0.05); border:1px dashed #00f3ff; padding:8px; border-radius:6px;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;"><div style="font-size:11px; color:#8a9bb4;">ID: <b style="color:#00f3ff; font-size:13px;">${match.roomId}</b></div><button type="button" style="background:#2D63F9; color:#fff; border:none; padding:4px 8px; border-radius:4px; font-size:9px; font-weight:bold; cursor:pointer;" onclick="event.stopPropagation(); window.copyToClipboard('${match.roomId}', 'Room ID');">COPY</button></div><div style="display:flex; justify-content:space-between; align-items:center;"><div style="font-size:11px; color:#8a9bb4;">PASS: <b style="color:#00f3ff; font-size:13px;">${match.roomPass}</b></div><button type="button" style="background:#39ff14; color:#000; border:none; padding:4px 8px; border-radius:4px; font-size:9px; font-weight:bold; cursor:pointer;" onclick="event.stopPropagation(); window.copyToClipboard('${match.roomPass}', 'Password');">COPY</button></div></div>`; } 
+                    else { extraInfo = `<div style="margin-top:10px; text-align:center; color:#ff0055; font-size:10px; font-weight:bold; background:rgba(255,0,85,0.1); padding:6px; border-radius:4px;">🔒 ID/PASS HIDDEN</div>`; } 
+                } else if (currentCategoryTab === 'resulted') { 
+                    statusBadge = `<span style="color:#2D63F9; font-size:10px;">🏆 RESULTED</span>`; 
+                    var myWonAmt = 0; 
+                    if (isStrictlyJoined && match.resultData) { 
+                        var myRes = getResultArray(match.resultData).find(function(r) { return r.appUser === currentUserData.username; }); 
+                        if(myRes) myWonAmt = myRes.winning || 0; 
+                    } 
+                    var resultTextHtml = myWonAmt > 0 ? `<span style="color:#39ff14; font-weight:bold;">You Won 🪙 ${myWonAmt}! 🎉</span>` : `<span style="color:#8a9bb4; font-weight:bold;">Match Completed</span>`; 
+                    extraInfo = `<div style="margin-top:10px; background:rgba(57,255,20,0.05); border:1px solid rgba(255,255,255,0.1); padding:8px; border-radius:6px; font-size:11px; text-align:center;">${resultTextHtml}</div>`; 
+                } 
                 html += `<div class="game-card" onclick="openMatchDetail('${match.key}')"><img src="${match.image}" class="game-card-img"><div class="game-card-footer"><span class="game-title">${match.title}</span><div style="font-size:9px; color:#8a9bb4;">📅 ${matchTimeStr}</div><div class="live-status"><span class="fee-badge">🪙 ${match.fee}</span><div style="color:#39ff14;">${filledSlots}/${match.slots} Joined</div></div><div style="text-align:center; margin-top:5px; font-weight:bold;">${statusBadge}</div>${extraInfo}</div></div>`; 
             }); matchGrid.innerHTML = html; 
         }
@@ -1091,10 +1213,10 @@
             trackPageOpen(); activeMatchId = key; 
             document.getElementById('detail-match-name').innerText = match.title; document.getElementById('detail-img').src = match.image; document.getElementById('detail-fee').innerText = match.fee; document.getElementById('detail-prize').innerText = match.prize; document.getElementById('detail-perkill').innerText = match.perKill || '0'; document.getElementById('detail-map').innerText = match.map || '-'; document.getElementById('detail-teamtype').innerText = match.teamType || 'Solo'; document.getElementById('detail-schedule').innerText = match.date ? `${match.date} at ${match.time}` : "TBA"; 
             
-            // 🔥 STRICT SECURITY LOCK LOGIC
+            // STRICT SECURITY LOCK LOGIC
             var isStrictlyJoined = false;
             if(match.joinedPlayers && currentUserData) {
-                var myReg = Object.values(match.joinedPlayers).find(p => p.appUser === currentUserData.username);
+                var myReg = Object.values(match.joinedPlayers).find(function(p) { return p.appUser === currentUserData.username; });
                 if(myReg) isStrictlyJoined = true;
             }
 
@@ -1104,7 +1226,8 @@
             if (match.roomId || match.resultText) { var ytLink = fbSettings.ytLink || "https://youtube.com/"; actionBtns += `<button type="button" class="auth-btn" style="background:rgba(255,0,0,0.1); color:#ff0000; font-size:12px; padding:10px; margin:0 15px 12px 15px; width:calc(100% - 30px); border:1px solid #ff0000;" onclick="window.open('${ytLink}', '_blank')">🔴 WATCH LIVE STREAM</button>`; }
 
             if (match.resultText && match.resultData) {
-                match.resultData.sort(function(a, b) { return (b.winning || 0) - (a.winning || 0); });
+                var resArr = [...getResultArray(match.resultData)];
+                resArr.sort(function(a, b) { return (b.winning || 0) - (a.winning || 0); });
                 var resHtml = `<div class="res-winner-box">🔥 BOOYAH! 🏆</div><div class="res-full-header">FULL RESULT</div><div class="res-table-head"><div class="res-col-1">#</div><div class="res-col-2">Player Name</div><div class="res-col-3">Kills</div><div class="res-col-4">Winning</div></div>`;
                 
                 var joinedMap = {};
@@ -1115,19 +1238,14 @@
                     });
                 }
 
-                match.resultData.forEach(function(player, index) { 
+                resArr.forEach(function(player, index) { 
                     var rankClass = ""; 
                     if(index === 0) rankClass = "top-1"; else if(index === 1) rankClass = "top-2"; else if(index === 2) rankClass = "top-3"; 
                     
                     var displayName = player.playerName || "";
-                    if (player.position && joinedMap[player.position]) {
-                        displayName = joinedMap[player.position];
-                    } else if (player.appUser && joinedMap[player.appUser]) {
-                        displayName = joinedMap[player.appUser];
-                    }
-                    if (!displayName) {
-                        displayName = player.playerName || player.appUser || "Unknown Player";
-                    }
+                    if (player.position && joinedMap[player.position]) { displayName = joinedMap[player.position]; } 
+                    else if (player.appUser && joinedMap[player.appUser]) { displayName = joinedMap[player.appUser]; }
+                    if (!displayName) { displayName = player.playerName || player.appUser || "Unknown Player"; }
 
                     resHtml += `<div class="res-row ${rankClass}"><div class="res-col-1">${index + 1}</div><div class="res-col-2">${displayName}</div><div class="res-col-3">${player.kills || 0}</div><div class="res-col-4">🪙 ${player.winning || 0}</div></div>`; 
                 });
@@ -1167,12 +1285,16 @@
                 if(!ign) { showCustomAlert("⚠️ Please enter Player " + (i+1) + "'s Name!", "error"); btn.innerText = `Pay 🪙 ${totalFee} & Join`; btn.disabled = false; return; } 
                 var newPlayerRef = db.ref(`matches/${match.key}/joinedPlayers`).push(); updates[`matches/${match.key}/joinedPlayers/${newPlayerRef.key}`] = { name: ign, uid: uid, position: selectedSeats[i], appUser: currentUserData.username }; 
             } 
-            var newDep = currentUserData.deposit; var newWin = currentUserData.winning; if (newDep >= totalFee) { newDep -= totalFee; } else { var rem = totalFee - newDep; newDep = 0; newWin -= rem; } 
+            var newDep = currentUserData.deposit || 0; var newWin = currentUserData.winning || 0;
+            if (newDep >= totalFee) { newDep -= totalFee; } else { var rem = totalFee - newDep; newDep = 0; newWin -= rem; } 
             updates[`users/${currentUserKey}/deposit`] = newDep; updates[`users/${currentUserKey}/winning`] = newWin; 
             
             db.ref().update(updates).then(function() { 
                 db.ref(`users/${currentUserKey}/transactions`).push({ title: "Joined Match: " + match.title, amount: totalFee, sign: "-", status: "Success", date: new Date().toLocaleString() }); 
                 showCustomAlert(`Successfully Registered!`); document.getElementById('register-modal').style.display = 'none'; closeSeatSelection(); closeMatchDetail(); btn.innerText = `Pay & Join`; btn.disabled = false;
+            }).catch(function() {
+                showCustomAlert("Error joining match. Try again.", "error");
+                btn.innerText = `Pay 🪙 ${totalFee} & Join`; btn.disabled = false;
             }); 
         }
         function closeRegisterModal() { document.getElementById('register-modal').style.display = 'none'; }
@@ -1200,17 +1322,18 @@
             var container = document.getElementById('statistics-container'); 
             if(joinedMatches.length === 0) { container.innerHTML = `<div class="empty-state"><div class="empty-icon">📭</div><div class="empty-text">No Matches Played Yet!</div></div>`; return; } 
             var html = ""; 
-            [...joinedMatches].reverse().forEach(function(uMatch) { var m = fbMatches.find(function(x) { return x.key === uMatch.matchId; }); if(m) { var wonAmt = 0; if(m.resultData) { var myRes = m.resultData.find(function(r) { return r.appUser === currentUserData.username; }); if(myRes) wonAmt = myRes.winning; } html += `<div class="stat-match-card"><div class="sm-header"><div class="sm-title">${m.title}</div></div><div class="sm-footer"><div class="sm-col"><span class="sm-label">Entry Fee</span><span class="sm-val" style="color:#ffaa00;">🪙 ${m.fee}</span></div><div class="sm-col" style="text-align:right;"><span class="sm-label">Prize Won</span><span class="sm-val" style="color:${wonAmt > 0 ? '#39ff14' : '#f8fafc'};">🪙 ${wonAmt}</span></div></div></div>`; } }); container.innerHTML = html; 
+            [...joinedMatches].reverse().forEach(function(uMatch) { var m = fbMatches.find(function(x) { return x.key === uMatch.matchId; }); if(m) { var wonAmt = 0; if(m.resultData) { var myRes = getResultArray(m.resultData).find(function(r) { return r.appUser === currentUserData.username; }); if(myRes) wonAmt = myRes.winning || 0; } html += `<div class="stat-match-card"><div class="sm-header"><div class="sm-title">${m.title}</div></div><div class="sm-footer"><div class="sm-col"><span class="sm-label">Entry Fee</span><span class="sm-val" style="color:#ffaa00;">🪙 ${m.fee}</span></div><div class="sm-col" style="text-align:right;"><span class="sm-label">Prize Won</span><span class="sm-val" style="color:${wonAmt > 0 ? '#39ff14' : '#f8fafc'};">🪙 ${wonAmt}</span></div></div></div>`; } }); container.innerHTML = html; 
         }
 
         function openStatisticsPage() { trackPageOpen(); document.getElementById('statistics-subpage').style.display = 'block'; renderMyStatistics(); }
         
         function updateMenuStats() { 
             if(!currentUserData) return; document.getElementById('menu-display-name').innerText = currentUserData.username; 
-            var rawName = currentUserData.username.toUpperCase(); var finalRefCode = rawName;
-            if(rawName.startsWith("MH_") || rawName.startsWith("MH-")) { finalRefCode = "MH-" + rawName.substring(3); } else if(rawName.startsWith("MH")) { finalRefCode = "MH-" + rawName.substring(2); } else { finalRefCode = "MH-" + rawName; }
+            var finalRefCode = generateRefCode(currentUserData.username);
             document.getElementById('my-ref-code').innerText = finalRefCode;
-            var mCount = joinedMatches.length; var totalKills = 0; var totalWon = 0; fbMatches.forEach(function(m) { if(m.resultData) { var myRes = m.resultData.find(function(r) { return r.appUser === currentUserData.username; }); if(myRes) { totalKills += (myRes.kills || 0); totalWon += (myRes.winning || 0); } } }); document.getElementById('menu-stat-matches').innerText = mCount; document.getElementById('menu-stat-kills').innerText = totalKills; document.getElementById('menu-stat-won').innerText = totalWon; 
+            var mCount = joinedMatches.length; var totalKills = 0; var totalWon = 0;
+            fbMatches.forEach(function(m) { if(m.resultData) { var myRes = getResultArray(m.resultData).find(function(r) { return r.appUser === currentUserData.username; }); if(myRes) { totalKills += (myRes.kills || 0); totalWon += (myRes.winning || 0); } } });
+            document.getElementById('menu-stat-matches').innerText = mCount; document.getElementById('menu-stat-kills').innerText = totalKills; document.getElementById('menu-stat-won').innerText = totalWon; 
             
             var invites = currentUserData.totalInvited || 0;
             var trackInvitesEl = document.getElementById('track-invites');
@@ -1220,8 +1343,8 @@
         }
 
         function shareMyReferral() {
-            if(!currentUserData) return; var rawName = currentUserData.username.toUpperCase(); var finalRefCode = rawName;
-            if(rawName.startsWith("MH_") || rawName.startsWith("MH-")) { finalRefCode = "MH-" + rawName.substring(3); } else if(rawName.startsWith("MH")) { finalRefCode = "MH-" + rawName.substring(2); } else { finalRefCode = "MH-" + rawName; }
+            if(!currentUserData) return;
+            var finalRefCode = generateRefCode(currentUserData.username);
             var appLink = "https://kadamshubham01654-cmyk.github.io/mh-warriors-app/";
             var shareText = `🎮 *Invite Friends & Earn Rewards!* 🎮\n\nमित्रांना इन्व्हाईट करा आणि जिंका रियल कॅश! 💰\nमाझा Referral Code वापरून रजिस्टर कर आणि मिळव 🪙 10 Welcome Bonus!\n\n🔥 *My Referral Code:* ${finalRefCode}\n📥 *Download MH WARRIORS now:* ${appLink}`;
             if (navigator.share) { navigator.share({ title: 'MH WARRIORS', text: shareText }).catch(function(err){}); } else { window.copyToClipboard(shareText, "Share Text"); }
@@ -1242,16 +1365,42 @@
         
         function checkNewNotifications() { var count = fbNotifications.length; if(count > knownNotifCount) { if(knownNotifCount !== 0) { showCustomAlert(fbNotifications[0].message, "info"); } knownNotifCount = count; document.getElementById('notif-badge').style.display = 'block'; } }
 
-        // 🏆 SMART LEADERBOARD RENDERING
+        // 🏆 FIXED: SMART AUTO-SYNCED LEADERBOARD (Reads Match Results + Reset Dates)
         function loadLeaderboard(usersList) { 
             window.lastUsersList = usersList;
-            let currentWeek = getResetWeekStr();
-            let currentMonth = getResetMonthStr();
+            var currentWeek = getResetWeekStr();
+            var currentMonth = getResetMonthStr();
+            var weekStart = getWeekStartDate();
+            var monthStart = getMonthStartDate();
 
-            let processedList = usersList.map(function(p) {
-                let wScore = (p.lb_week === currentWeek) ? (p.weekly_winning || 0) : 0;
-                let mScore = (p.lb_month === currentMonth) ? (p.monthly_winning || 0) : 0;
-                let fScore = p.winning || 0;
+            // Auto-calculate Weekly & Monthly winnings from completed matches
+            var matchWeeklyMap = {};
+            var matchMonthlyMap = {};
+            fbMatches.forEach(function(m) {
+                if (m.resultData) {
+                    var mDate = parseMatchDate(m.date);
+                    var inWeek = mDate && mDate >= weekStart;
+                    var inMonth = mDate && mDate >= monthStart;
+                    if (inWeek || inMonth) {
+                        getResultArray(m.resultData).forEach(function(r) {
+                            if (r && r.appUser) {
+                                var key = r.appUser.toLowerCase();
+                                var winVal = Number(r.winning) || 0;
+                                if (inWeek) matchWeeklyMap[key] = (matchWeeklyMap[key] || 0) + winVal;
+                                if (inMonth) matchMonthlyMap[key] = (matchMonthlyMap[key] || 0) + winVal;
+                            }
+                        });
+                    }
+                }
+            });
+
+            var processedList = usersList.map(function(p) {
+                var uKey = (p.username || "").toLowerCase();
+                var dbW = (p.lb_week === currentWeek) ? (p.weekly_winning || 0) : 0;
+                var dbM = (p.lb_month === currentMonth) ? (p.monthly_winning || 0) : 0;
+                var wScore = Math.max(dbW, matchWeeklyMap[uKey] || 0);
+                var mScore = Math.max(dbM, matchMonthlyMap[uKey] || 0);
+                var fScore = p.winning || 0;
                 return { ...p, computedWeekly: wScore, computedMonthly: mScore, computedFull: fScore };
             });
 
@@ -1266,7 +1415,7 @@
                 listHtml = `<div class="empty-state"><div class="empty-icon">📭</div><div class="empty-text">No players ranked yet.</div></div>`; 
             } else { 
                 processedList.forEach(function(p, i) { 
-                    let score = 0;
+                    var score = 0;
                     if(currentLbTab === 'weekly') score = p.computedWeekly;
                     else if(currentLbTab === 'monthly') score = p.computedMonthly;
                     else score = p.computedFull;
@@ -1307,7 +1456,7 @@
             var html = ""; [...fbNotifications].reverse().forEach(function(n) { html += `<div style="background: #121a2e; border: 1px solid rgba(0,243,255,0.2); padding: 15px; border-radius: 8px; margin-bottom: 10px; border-left: 3px solid #00f3ff;"><div style="color: #fff; font-size: 14px; font-weight: bold; margin-bottom: 5px;">🔔 ${n.title}</div><div style="color: #8a9bb4; font-size: 12px; margin-bottom: 8px;">${n.message}</div><div style="color: #64748b; font-size: 10px; text-align: right;">${n.time || ''}</div></div>`; }); list.innerHTML = html;
         }
 
-        // 🛡️ ANTI-HACK & SECURITY SCRIPT 🛡️
+        // 🛡️ SAFE ANTI-INSPECT PROTECTION (No false bans on slow phones) 🛡️
         document.addEventListener('contextmenu', event => event.preventDefault()); 
         document.onkeydown = function(e) {
             if(e.keyCode == 123) return false; 
@@ -1316,15 +1465,6 @@
             if(e.ctrlKey && e.shiftKey && e.keyCode == 'C'.charCodeAt(0)) return false; 
             if(e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) return false; 
         };
-        setInterval(function() {
-            var before = new Date().getTime();
-            debugger; 
-            var after = new Date().getTime();
-            if (after - before > 100) {
-                document.body.innerHTML = "<div style='background:#000; height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center;'><h1 style='color:#ff0055; font-size:40px;'>⚠️ HACKING DETECTED! ⚠️</h1><p style='color:#fff;'>Your activity has been logged. Account banned.</p></div>";
-                setTimeout(() => { window.location.replace("about:blank"); }, 2000);
-            }
-        }, 1000);
     </script>
     
     <!-- ⚙️ PWA SERVICE WORKER -->
